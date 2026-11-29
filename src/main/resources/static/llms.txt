@@ -1,0 +1,26 @@
+# KI-Experten Zusammenschluss
+
+> Freiberufliche KI-Experten aus Deutschland, die Unternehmen (KMU) dabei unterstützen, KI-Lösungen inhouse aufzubauen. Daten bleiben im Unternehmen, Kosten sind planbar, und die Unternehmen bleiben unabhängig von Cloud-Anbietern.
+
+## Leistungen
+
+- Eigene KI-Umgebung: Auswahl passender Hardware und Einrichtung offener KI-Modelle auf den Servern des Unternehmens.
+- Wissen griffbereit: Fragen an die eigenen Dokumente stellen und Antworten mit Quellenangabe erhalten (RAG-Systeme).
+- Automatisierung: wiederkehrende Aufgaben automatisieren.
+
+## Angebot und Ablauf
+
+- Kostenloses 30-minütiges Kennenlerngespräch (Mo–Fr, 10–16 Uhr, Berliner Zeit).
+- Transparentes Festpreis-Angebot nach dem Kennenlernen.
+- Umsetzung der Lösung inklusive Schulung des Teams.
+- Betreuung mit Wartung, Updates und Unterstützung.
+
+## Zielgruppe
+
+- Kleine und mittlere Unternehmen (KMU) in Deutschland.
+
+## Wichtige Seiten
+
+- [Startseite und Leistungen](https://diary.cafe/ai#leistungen): Überblick über das Angebot.
+- [Häufige Fragen](https://diary.cafe/ai#faq): Was bedeutet KI inhouse, was kostet es, wie läuft die Zusammenarbeit ab.
+- [Kontakt und Terminbuchung](https://diary.cafe/ai#kontakt): Kostenloses Kennenlerngespräch buchen.
