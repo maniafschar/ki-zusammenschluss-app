@@ -384,6 +384,7 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.hero-orb,
 	.hero-orb::before,
 	.hero-orb-text {
@@ -411,11 +412,6 @@ h2 {
 .inhouse {
 	color: var(--text);
 	background: linear-gradient(160deg, #fdeee0 0%, #fff7ec 100%);
-}
-
-.inhouse-inner {
-	max-width: 75rem;
-	margin: 0 auto;
 }
 
 .inhouse-eyebrow {
@@ -515,6 +511,7 @@ h2 {
 	padding: .625rem 0;
 	list-style: none;
 }
+
 .spider-benefits button:hover {
 	background: initial;
 }
