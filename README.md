@@ -16,6 +16,7 @@ Wesentliche Funktionen:
 - **Wissensquellen** (Dashboard): Texte und Anhänge, die die KI bei Fragen durchsucht (opt-in pro Quelle)
 - **Terminbuchung** mit Bestätigungs-E-Mail
 - **Interessenten** und **Chat-Protokolle** im Admin-Bereich
+- **Referenzprojekte:** Im Admin-Bereich Titel, Kacheltext, Markdown-Projektbeschreibung und Reihenfolge pflegen; gespeicherte Projekte erscheinen öffentlich unter „Unsere Leistungen“. Löschen verschiebt sie in den Papierkorb. Markdown wird als bereinigtes HTML im Projekt-Dialog angezeigt; eingebettetes HTML ist nicht ausführbar.
 - **Zugriffslog**, **Papierkorb** (Soft-Delete) und **Audit** der Änderungen
 - **Spracheingabe** (Transkription) und **Sprachausgabe** (Speech) über die interne KI
 

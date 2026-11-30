@@ -386,6 +386,46 @@ loadSection('/ai-expert/api/experten', 'experten', 'experten-liste', (e) =>
 	`alt="Profilbild von ${esc(e.name)}" loading="lazy"><h3>${esc(e.name)}</h3>` +
 	`<p class="role">${esc(e.rolle)}</p><p>${esc(e.beschreibung)}</p></article>`);
 
+(async function loadReferenzen() {
+	const section = document.getElementById('referenzen');
+	const list = document.getElementById('referenzen-liste');
+	const dialog = document.getElementById('referenz-dialog');
+	const title = document.getElementById('referenz-dialog-title');
+	const content = document.getElementById('referenz-inhalt');
+	document.getElementById('referenz-schliessen').addEventListener('click', () => dialog.close());
+	try {
+		const response = await fetch('/ai-expert/api/referenzen');
+		if (!response.ok) throw new Error('HTTP ' + response.status);
+		const items = await response.json();
+		items.forEach((item) => {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'card referenz-card';
+			const heading = document.createElement('span');
+			heading.className = 'referenz-card-title';
+			heading.textContent = item.titel;
+			const description = document.createElement('span');
+			description.className = 'referenz-card-description';
+			description.textContent = item.kurzbeschreibung;
+			const more = document.createElement('span');
+			more.className = 'referenz-card-more';
+			more.textContent = 'Projekt ansehen →';
+			button.append(heading, description, more);
+			button.addEventListener('click', () => {
+				title.textContent = item.titel;
+				content.innerHTML = item.html;
+				dialog.showModal();
+			});
+			list.append(button);
+		});
+		section.hidden = items.length === 0;
+	} catch (err) {
+		section.hidden = false;
+		list.textContent = 'Die Projekte konnten gerade nicht geladen werden.';
+		console.error('Referenzen konnten nicht geladen werden:', err);
+	}
+})();
+
 startBooking();
 
 (function animateFaq() {

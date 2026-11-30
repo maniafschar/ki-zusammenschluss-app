@@ -33,6 +33,7 @@ public class PapierkorbController {
 			"wissen", new String[] { "wissensquelle", "title" },
 			"todo", new String[] { "todo", "note" },
 			"leistung", new String[] { "leistung", "titel" },
+			"referenz", new String[] { "referenz", "titel" },
 			"produkt", new String[] { "produkt", "name" },
 			"experte", new String[] { "experte", "name" },
 			"interessent", new String[] { "interessent", "email" },

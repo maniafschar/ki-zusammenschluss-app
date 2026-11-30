@@ -888,6 +888,7 @@
 		<button type="button" data-type="sprueche">KI-Sprüche</button>
 		<button type="button" data-type="experten">Experten</button>
 		<button type="button" data-type="leistungen">Leistungen</button>
+		<button type="button" data-type="referenzen">Referenzen</button>
 		<button type="button" data-type="produkte">Produkte</button>
 		<button type="button" data-type="papierkorb">Papierkorb</button>
 		<button type="button" id="script-btn" style="margin-left:auto">Bauen</button>
@@ -1091,6 +1092,17 @@
 
 	<script>
 		const TYPES = {
+			referenzen: {
+				base: '/ai-expert/api/admin/referenzen',
+				public: '/ai-expert/api/admin/referenzen',
+				titleField: 'titel',
+				fields: [
+					{ name: 'titel', label: 'Projekttitel', type: 'text', required: true, maxlength: 120 },
+					{ name: 'kurzbeschreibung', label: 'Kurzbeschreibung für die Kachel', type: 'textarea', required: true, maxlength: 1000 },
+					{ name: 'markdown', label: 'Projektbeschreibung (Markdown)', type: 'textarea', required: true, maxlength: 30000 },
+					{ name: 'position', label: 'Reihenfolge', type: 'number' }
+				]
+			},
 			leistungen: {
 				base: '/ai-expert/api/admin/leistungen',
 				public: '/ai-expert/api/leistungen',
@@ -1445,7 +1457,7 @@
 			});
 		}
 
-		const TRASH_TYPES = { wissen: 'Wissen', todo: 'Todo', leistung: 'Leistung', produkt: 'Produkt', experte: 'Experte', interessent: 'Interessent', termin: 'Termin' };
+		const TRASH_TYPES = { wissen: 'Wissen', todo: 'Todo', leistung: 'Leistung', referenz: 'Referenz', produkt: 'Produkt', experte: 'Experte', interessent: 'Interessent', termin: 'Termin' };
 
 		async function loadTrash() {
 			const list = $('trash-list');

@@ -859,6 +859,104 @@ h2 {
 	margin-top: 1rem;
 }
 
+.referenzen {
+	margin-top: 3rem;
+}
+
+.referenzen > p {
+	color: var(--muted);
+	margin: .5rem 0 1.5rem;
+}
+
+.referenz-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: .75rem;
+	text-align: left;
+	font: inherit;
+	cursor: pointer;
+}
+
+.referenz-card:hover {
+	border-color: var(--accent);
+}
+
+.referenz-card:focus-visible,
+#referenz-schliessen:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+
+.referenz-card-title {
+	color: var(--accent);
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+.referenz-card-description {
+	color: var(--muted);
+}
+
+.referenz-card-more {
+	color: var(--accent);
+	font-weight: 600;
+	margin-top: auto;
+}
+
+#referenz-dialog {
+	width: min(46rem, calc(100% - 2rem));
+	max-height: 85vh;
+	margin: auto;
+	padding: 2rem;
+	border: 0;
+	border-radius: var(--radius);
+	color: var(--text);
+	background: var(--surface);
+}
+
+#referenz-dialog::backdrop {
+	background: rgba(5, 15, 35, .7);
+}
+
+.referenz-dialog-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 1rem;
+}
+
+#referenz-schliessen {
+	border: 0;
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	font-size: 2rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.referenz-inhalt {
+	overflow-wrap: anywhere;
+}
+
+.referenz-inhalt > * {
+	margin-top: 1rem;
+}
+
+.referenz-inhalt :is(ul, ol) {
+	padding-left: 1.5rem;
+}
+
+.referenz-inhalt img {
+	max-width: 100%;
+	height: auto;
+}
+
+.referenz-inhalt pre {
+	overflow-x: auto;
+}
+
 .expert-card {
 	text-align: center;
 }
