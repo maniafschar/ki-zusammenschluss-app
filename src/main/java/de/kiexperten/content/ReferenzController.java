@@ -3,10 +3,6 @@ package de.kiexperten.content;
 import java.security.Principal;
 import java.util.List;
 
-import org.commonmark.parser.Parser;
-import org.commonmark.renderer.html.HtmlRenderer;
-import org.jsoup.Jsoup;
-import org.jsoup.safety.Safelist;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,9 +22,6 @@ import jakarta.validation.constraints.Size;
 
 @RestController
 public class ReferenzController {
-	private static final Parser PARSER = Parser.builder().build();
-	private static final HtmlRenderer RENDERER = HtmlRenderer.builder().escapeHtml(true).sanitizeUrls(true).build();
-	private static final Safelist SAFE_HTML = Safelist.relaxed();
 	private final ReferenzRepository referenzen;
 	private final CreateGuard guard;
 
@@ -49,7 +42,7 @@ public class ReferenzController {
 	List<PublicReferenz> publicList() {
 		return this.referenzen.findAllByOrderByPositionAscIdAsc().stream()
 				.map(r -> new PublicReferenz(r.getId(), r.getTitel(), r.getKurzbeschreibung(),
-						Jsoup.clean(RENDERER.render(PARSER.parse(r.getMarkdown())), SAFE_HTML)))
+						ReferenzMarkdown.render(r.getMarkdown())))
 				.toList();
 	}
 

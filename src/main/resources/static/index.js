@@ -374,9 +374,6 @@ async function loadSection(url, sectionId, listId, render) {
 	}
 }
 
-loadSection('/ai-expert/api/leistungen', 'leistungen', 'leistungen-liste', (l) =>
-	`<div class="card"><h3>${esc(l.titel)}</h3><p>${esc(l.text)}</p></div>`);
-
 loadSection('/ai-expert/api/produkte', 'produkte', 'produkte-liste', (p) =>
 	`<div class="card"><h3>${esc(p.name)}</h3><p>${esc(p.beschreibung)}</p>` +
 	`<p class="price">${p.preis ? esc(p.preis) : 'Preis auf Anfrage'}</p></div>`);
@@ -386,44 +383,23 @@ loadSection('/ai-expert/api/experten', 'experten', 'experten-liste', (e) =>
 	`alt="Profilbild von ${esc(e.name)}" loading="lazy"><h3>${esc(e.name)}</h3>` +
 	`<p class="role">${esc(e.rolle)}</p><p>${esc(e.beschreibung)}</p></article>`);
 
-(async function loadReferenzen() {
-	const section = document.getElementById('referenzen');
-	const list = document.getElementById('referenzen-liste');
+(function referenzDialog() {
 	const dialog = document.getElementById('referenz-dialog');
 	const title = document.getElementById('referenz-dialog-title');
 	const content = document.getElementById('referenz-inhalt');
+	if (typeof dialog.showModal !== 'function') return;
 	document.getElementById('referenz-schliessen').addEventListener('click', () => dialog.close());
-	try {
-		const response = await fetch('/ai-expert/api/referenzen');
-		if (!response.ok) throw new Error('HTTP ' + response.status);
-		const items = await response.json();
-		items.forEach((item) => {
-			const button = document.createElement('button');
-			button.type = 'button';
-			button.className = 'card referenz-card';
-			const heading = document.createElement('span');
-			heading.className = 'referenz-card-title';
-			heading.textContent = item.titel;
-			const description = document.createElement('span');
-			description.className = 'referenz-card-description';
-			description.textContent = item.kurzbeschreibung;
-			const more = document.createElement('span');
-			more.className = 'referenz-card-more';
-			more.textContent = 'Projekt ansehen →';
-			button.append(heading, description, more);
-			button.addEventListener('click', () => {
-				title.textContent = item.titel;
-				content.innerHTML = item.html;
-				dialog.showModal();
-			});
-			list.append(button);
+	document.querySelectorAll('#referenzen-liste .referenz-card').forEach((link) => {
+		link.setAttribute('aria-haspopup', 'dialog');
+		link.addEventListener('click', (event) => {
+			if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			title.textContent = link.querySelector('.referenz-card-title').textContent;
+			content.replaceChildren(link.querySelector('template').content.cloneNode(true));
+			document.getElementById('referenz-seitenlink').href = link.href;
+			dialog.showModal();
 		});
-		section.hidden = items.length === 0;
-	} catch (err) {
-		section.hidden = false;
-		list.textContent = 'Die Projekte konnten gerade nicht geladen werden.';
-		console.error('Referenzen konnten nicht geladen werden:', err);
-	}
+	});
 })();
 
 startBooking();

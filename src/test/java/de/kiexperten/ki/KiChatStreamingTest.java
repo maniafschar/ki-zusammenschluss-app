@@ -34,6 +34,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.sun.net.httpserver.HttpServer;
 
 import de.kiexperten.Zeit;
+import de.kiexperten.content.Referenz;
+import de.kiexperten.content.ReferenzRepository;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
 		"spring.datasource.url=jdbc:h2:mem:ki-stream-test",
@@ -42,6 +44,8 @@ import de.kiexperten.Zeit;
 		"app.ki.api-key=local-test-key", "app.ki.model=test-chat-model"
 })
 class KiChatStreamingTest {
+	@Autowired
+	private ReferenzRepository referenzen;
 	private static final HttpServer upstream;
 	private static volatile CountDownLatch continueStream = new CountDownLatch(1);
 	private static volatile CountDownLatch continueSpeech = new CountDownLatch(1);
@@ -180,14 +184,15 @@ class KiChatStreamingTest {
 	@Test
 	void servesPublicPageAssetsWithoutAuthentication() throws Exception {
 		final HttpClient client = HttpClient.newHttpClient();
-		for (final String path : new String[] { "/", "/index.html", "/index.css", "/index.js" }) {
+		for (final String path : new String[] { "/", "/index.html", "/ai", "/ai/", "/ai/index.html",
+				"/index.css", "/index.js", "/ai/index.css", "/ai/index.js" }) {
 			final var response = client.send(HttpRequest.newBuilder(
 					URI.create("http://127.0.0.1:" + this.port + path)).GET().build(),
 					HttpResponse.BodyHandlers.ofString());
 			assertEquals(200, response.statusCode(), path);
-			if (path.equals("/") || path.equals("/index.html")) {
-				assertTrue(response.body().contains("href=\"index.css\""), path);
-				assertTrue(response.body().contains("src=\"index.js\""), path);
+			if (!path.endsWith(".css") && !path.endsWith(".js")) {
+				assertTrue(response.body().contains("href=\"/ai/index.css\""), path);
+				assertTrue(response.body().contains("src=\"/ai/index.js\""), path);
 			} else if (path.endsWith(".css")) {
 				assertTrue(response.headers().firstValue("Content-Type").orElse("").startsWith("text/css"));
 				assertTrue(response.body().contains(".spider-benefit"));
@@ -196,6 +201,34 @@ class KiChatStreamingTest {
 				assertTrue(response.body().contains("spiderToggle"));
 			}
 		}
+	}
+
+	@Test
+	void servesStoredReferencesAsHtmlWithoutJavascript() throws Exception {
+		Referenz referenz = new Referenz();
+		referenz.setTitel("HTTP-Testprojekt");
+		referenz.setKurzbeschreibung("Ein Testprojekt");
+		referenz.setMarkdown("## Projektziel\n\n**Ergebnis**");
+		referenz.setPosition(1);
+		referenz = this.referenzen.saveAndFlush(referenz);
+		final HttpClient client = HttpClient.newHttpClient();
+		final var index = client.send(HttpRequest.newBuilder(
+				URI.create("http://127.0.0.1:" + this.port + "/ai")).GET().build(),
+				HttpResponse.BodyHandlers.ofString());
+		assertEquals(200, index.statusCode());
+		assertTrue(index.body().contains("href=\"/ai/referenzen/" + referenz.getId() + "\""));
+		final var detail = client.send(HttpRequest.newBuilder(
+				URI.create("http://127.0.0.1:" + this.port + "/ai/referenzen/" + referenz.getId())).GET().build(),
+				HttpResponse.BodyHandlers.ofString());
+		assertEquals(200, detail.statusCode());
+		assertTrue(detail.body().contains("<h2>Projektziel</h2>"));
+		assertTrue(detail.body().contains("<strong>Ergebnis</strong>"));
+		referenz.trash();
+		this.referenzen.saveAndFlush(referenz);
+		final var deleted = client.send(HttpRequest.newBuilder(
+				URI.create("http://127.0.0.1:" + this.port + "/ai/referenzen/" + referenz.getId())).GET().build(),
+				HttpResponse.BodyHandlers.ofString());
+		assertEquals(404, deleted.statusCode());
 	}
 
 	@Test

@@ -142,12 +142,17 @@ flowchart TB
 
 | Datei | Zweck |
 |---|---|
-| `static/index.html`, `index.js`, `index.css` | Öffentliche Website und Chat |
+| `templates/index.html`, `templates/referenz.html` | Serverseitig gerenderte Start- und Referenzseiten |
+| `static/index.js`, `index.css` | Interaktion, Chat und Gestaltung |
 | `static/admin.html` | Admin-Bereich (Wissensquellen, Interessenten, Protokolle) |
 | `static/user-menu.js` | Benutzermenü |
 
 Die Startseite stellt zunächst den Zusammenschluss, Leistungen, Inhouse-Vorteile, Ablauf und häufige Fragen
-vor. Expertenprofile und Leistungen werden weiterhin im Admin-Bereich gepflegt. Der KI-Dialog startet erst
+vor. Leistungen und Referenzen werden aus der Datenbank serverseitig gerendert; ihre Pflege erfolgt im Admin.
+Referenzen sind auch ohne JavaScript über `/ai/referenzen/{id}` erreichbar. Der Reverse Proxy muss `/ai`
+und `/ai/referenzen/{id}` an die Spring-Boot-Anwendung weiterleiten (wahlweise unter unverändertem Pfad
+oder ohne `/ai`-Präfix); `/ai/index.css` und `/ai/index.js` müssen weiterhin die statischen Assets ausliefern.
+Expertenprofile werden weiterhin im Admin-Bereich gepflegt. Der KI-Dialog startet erst
 auf Wunsch; die Terminbuchung ist auch ohne Dialog erreichbar.
 Die Sprachausgabe kann während des Dialogs eingeschaltet werden und liest dann die aktuelle KI-Nachricht.
 Nach der Bedarfsanalyse sind Fragen sowohl per Texteingabe als auch per Mikrofon möglich.
@@ -317,7 +322,6 @@ Wichtige Variablen:
 | Stichwortsuche findet keine Synonyme | Antworten fehlen oder sind unvollständig | Bei Bedarf Vektor-Suche nachrüsten (siehe ADR-1) |
 | Anhänge (PDF) werden nicht durchsucht | Wissen aus Dateien bleibt ungenutzt | Textextraktion ergänzen |
 | `ddl-auto=update` in Produktion | Keine kontrollierten Migrationen | Auf Flyway/Liquibase umstellen |
-| Test `KiChatStreamingTest.servesPublicPageAssetsWithoutAuthentication` | Erwartet `index.css`, HTML verweist auf `/ai/index.css` | Assertion anpassen |
 | Admin-Passwort per Umgebungsvariable | Abhängig von sicherer Betriebsumgebung | Secret-Management nutzen |
 
 ---

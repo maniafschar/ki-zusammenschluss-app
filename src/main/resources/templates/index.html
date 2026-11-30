@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 
 <head>
 	<meta charset="UTF-8">
@@ -235,14 +235,24 @@
 		<h2>Was wir für Dich tun</h2>
 		<p class="section-intro">Inhouse-KI bedeutet, dass KI-Modelle und Daten auf der eigenen Infrastruktur eines Unternehmens laufen – auf eigenen Servern statt bei externen Cloud-Anbietern.</p>
 		<div class="pillars" id="leistungen-liste">
-			<div class="card"><h3>Ihre eigene KI-Umgebung</h3><p>Wir wählen passende Hardware aus und richten offene Modelle auf Ihren Servern ein, zuverlässig und verständlich erklärt.</p></div>
-			<div class="card"><h3>Wissen griffbereit</h3><p>Stellen Sie Fragen an Ihre eigenen Dokumente und erhalten Sie verständliche Antworten mit Quellenangabe.</p></div>
-			<div class="card"><h3>Mehr Zeit für das Wesentliche</h3><p>Wir automatisieren wiederkehrende Aufgaben, damit Ihr Team sich auf das konzentrieren kann, was Freude macht.</p></div>
+			<div class="card" th:each="leistung : ${leistungen}">
+				<h3 th:text="${leistung.titel}">Leistung</h3>
+				<p th:text="${leistung.text}">Beschreibung</p>
+			</div>
+			<p th:if="${#lists.isEmpty(leistungen)}">Aktuell sind keine Leistungen hinterlegt.</p>
 		</div>
-		<div id="referenzen" class="referenzen" hidden>
+		<div id="referenzen" class="referenzen" th:if="${!#lists.isEmpty(referenzen)}">
 			<h3>Einblicke in unsere Projekte</h3>
 			<p>Entdecke, wie wir KI gemeinsam mit unseren Kunden in die Praxis bringen.</p>
-			<div class="pillars" id="referenzen-liste"></div>
+			<div class="pillars" id="referenzen-liste">
+				<a class="card referenz-card" th:each="referenz : ${referenzen}"
+					th:href="${'/ai/referenzen/' + referenz.id}">
+					<h4 class="referenz-card-title" th:text="${referenz.titel}">Projekttitel</h4>
+					<span class="referenz-card-description" th:text="${referenz.kurzbeschreibung}">Kurzbeschreibung</span>
+					<span class="referenz-card-more">Projekt ansehen →</span>
+					<template th:utext="${referenz.html}"></template>
+				</a>
+			</div>
 		</div>
 		<dialog id="referenz-dialog" aria-labelledby="referenz-dialog-title">
 			<div class="referenz-dialog-header">
@@ -250,6 +260,7 @@
 				<button type="button" id="referenz-schliessen" aria-label="Projekt schließen">×</button>
 			</div>
 			<div id="referenz-inhalt" class="referenz-inhalt"></div>
+			<a id="referenz-seitenlink" class="referenz-seitenlink" href="/ai#referenzen">Projektseite öffnen</a>
 		</dialog>
 	</section>
 

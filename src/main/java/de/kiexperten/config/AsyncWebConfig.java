@@ -2,6 +2,7 @@ package de.kiexperten.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.AsyncSupportConfigurer;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
@@ -13,5 +14,10 @@ public class AsyncWebConfig implements WebMvcConfigurer {
 	@Override
 	public void configureAsyncSupport(final AsyncSupportConfigurer configurer) {
 		configurer.setDefaultTimeout(STREAM_TIMEOUT_MS);
+	}
+
+	@Override
+	public void addResourceHandlers(ResourceHandlerRegistry registry) {
+		registry.addResourceHandler("/ai/**").addResourceLocations("classpath:/static/");
 	}
 }

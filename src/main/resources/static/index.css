@@ -876,6 +876,7 @@ h2 {
 	text-align: left;
 	font: inherit;
 	cursor: pointer;
+	text-decoration: none;
 }
 
 .referenz-card:hover {
@@ -955,6 +956,25 @@ h2 {
 
 .referenz-inhalt pre {
 	overflow-x: auto;
+}
+
+.referenz-seitenlink {
+	display: inline-block;
+	margin-top: 1.5rem;
+}
+
+.referenz-seite {
+	max-width: 62rem;
+	margin: 0 auto;
+	padding: 8rem 8% 5rem;
+}
+
+.referenz-seite h1 {
+	margin-top: 1.5rem;
+}
+
+.referenz-seite .btn {
+	margin-top: 2rem;
 }
 
 .expert-card {

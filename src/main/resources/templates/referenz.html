@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title th:text="${referenz.titel + ' | KI-Experten'}">Referenzprojekt | KI-Experten</title>
+	<meta name="description" th:content="${referenz.kurzbeschreibung}">
+	<link rel="stylesheet" href="/ai/index.css">
+</head>
+<body>
+	<nav>
+		<strong><a href="/ai">KI Experten</a></strong>
+		<div class="nav-links">
+			<a href="/ai#kontakt">Kontakt</a>
+		</div>
+	</nav>
+	<main class="referenz-seite">
+		<a href="/ai#referenzen">← Zurück zu den Projekten</a>
+		<h1 th:text="${referenz.titel}">Referenzprojekt</h1>
+		<p class="section-intro" th:text="${referenz.kurzbeschreibung}">Kurzbeschreibung</p>
+		<article class="referenz-inhalt" th:utext="${referenz.html}"></article>
+		<a class="btn" href="/ai#kontakt">Über Dein Projekt sprechen</a>
+	</main>
+	<footer>
+		<p>&copy; KI-Experten Zusammenschluss</p>
+	</footer>
+</body>
+</html>
