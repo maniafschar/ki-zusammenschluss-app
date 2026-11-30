@@ -21,8 +21,7 @@
 		<article class="referenz-inhalt" th:utext="${referenz.html}"></article>
 		<a class="btn" href="/ai#kontakt">Über Dein Projekt sprechen</a>
 	</main>
-	<footer>
-		<p>&copy; KI-Experten Zusammenschluss</p>
-	</footer>
+	<footer th:replace="~{rechtliches :: footer}"></footer>
+	<script src="/ai/popup.js"></script>
 </body>
 </html>

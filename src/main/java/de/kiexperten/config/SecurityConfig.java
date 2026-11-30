@@ -31,7 +31,8 @@ public class SecurityConfig {
 
 		http.authorizeHttpRequests(auth -> auth
 				.requestMatchers("/", "/index.html", "/ai", "/ai/", "/ai/index.html", "/referenzen/*",
-						"/ai/referenzen/*", "/index.css", "/index.js", "/ai/index.css", "/ai/index.js",
+						"/ai/referenzen/*", "/impressum", "/datenschutz", "/ai/impressum", "/ai/datenschutz",
+						"/index.css", "/index.js", "/popup.js", "/ai/index.css", "/ai/index.js", "/ai/popup.js",
 						"/api/leistungen", "/api/produkte",
 						"/api/experten", "/api/referenzen", "/api/csrf", "/api/ki/welcome",
 						"/api/ki/chat", "/api/ki/chat/stream", "/api/ki/sprueche", "/api/ki/audio/transcriptions",

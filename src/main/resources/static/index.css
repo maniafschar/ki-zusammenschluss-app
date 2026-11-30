@@ -884,7 +884,7 @@ h2 {
 }
 
 .referenz-card:focus-visible,
-#referenz-schliessen:focus-visible {
+.popup-close:focus-visible {
 	outline: 3px solid var(--accent);
 	outline-offset: 3px;
 }
@@ -905,7 +905,7 @@ h2 {
 	margin-top: auto;
 }
 
-#referenz-dialog {
+.site-popup {
 	width: min(46rem, calc(100% - 2rem));
 	max-height: 85vh;
 	margin: auto;
@@ -914,20 +914,40 @@ h2 {
 	border-radius: var(--radius);
 	color: var(--text);
 	background: var(--surface);
+	opacity: 0;
+	transform: translateY(12px) scale(.98);
+	transition: opacity .2s ease, transform .2s ease;
 }
 
-#referenz-dialog::backdrop {
+.site-popup.is-open {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+.site-popup::backdrop {
+	background: rgba(5, 15, 35, 0);
+	transition: background-color .2s ease;
+}
+
+.site-popup.is-open::backdrop {
 	background: rgba(5, 15, 35, .7);
 }
 
-.referenz-dialog-header {
+@media (prefers-reduced-motion: reduce) {
+	.site-popup,
+	.site-popup::backdrop {
+		transition: none;
+	}
+}
+
+.popup-header {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
 	gap: 1rem;
 }
 
-#referenz-schliessen {
+.popup-close {
 	border: 0;
 	background: transparent;
 	color: var(--text);
@@ -935,6 +955,15 @@ h2 {
 	font-size: 2rem;
 	line-height: 1;
 	cursor: pointer;
+}
+
+.legal-content {
+	overflow-wrap: anywhere;
+}
+
+.legal-content p,
+.legal-content h3 {
+	margin-top: 1rem;
 }
 
 .referenz-inhalt {

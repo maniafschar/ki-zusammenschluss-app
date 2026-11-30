@@ -130,4 +130,24 @@ class WebsiteControllerTest {
 				.andExpect(content().string(not(containsString("id=\"referenzen\""))))
 				.andExpect(content().string(containsString("Aktuell sind keine Leistungen hinterlegt.")));
 	}
+
+	@Test
+	void rechtlichesIstOhneJavascriptUndOhneAnmeldungErreichbar() throws Exception {
+		this.mvc.perform(get("/ai"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(containsString("href=\"/ai/impressum\"")))
+				.andExpect(content().string(containsString("href=\"/ai/datenschutz\"")))
+				.andExpect(content().string(containsString("id=\"impressum-dialog\"")))
+				.andExpect(content().string(containsString("id=\"datenschutz-dialog\"")));
+		for (String path : List.of("/impressum", "/ai/impressum")) {
+			this.mvc.perform(get(path)).andExpect(status().isOk())
+					.andExpect(content().string(containsString("JNet Quality Consulting GmbH")))
+					.andExpect(content().string(containsString("HRB 135182")));
+		}
+		for (String path : List.of("/datenschutz", "/ai/datenschutz")) {
+			this.mvc.perform(get(path)).andExpect(status().isOk())
+					.andExpect(content().string(containsString("vorläufige Grundlage")))
+					.andExpect(content().string(containsString("rechtlich geprüft")));
+		}
+	}
 }

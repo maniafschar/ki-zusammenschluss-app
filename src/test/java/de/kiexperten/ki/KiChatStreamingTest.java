@@ -185,7 +185,7 @@ class KiChatStreamingTest {
 	void servesPublicPageAssetsWithoutAuthentication() throws Exception {
 		final HttpClient client = HttpClient.newHttpClient();
 		for (final String path : new String[] { "/", "/index.html", "/ai", "/ai/", "/ai/index.html",
-				"/index.css", "/index.js", "/ai/index.css", "/ai/index.js" }) {
+				"/index.css", "/index.js", "/popup.js", "/ai/index.css", "/ai/index.js", "/ai/popup.js" }) {
 			final var response = client.send(HttpRequest.newBuilder(
 					URI.create("http://127.0.0.1:" + this.port + path)).GET().build(),
 					HttpResponse.BodyHandlers.ofString());
@@ -196,9 +196,12 @@ class KiChatStreamingTest {
 			} else if (path.endsWith(".css")) {
 				assertTrue(response.headers().firstValue("Content-Type").orElse("").startsWith("text/css"));
 				assertTrue(response.body().contains(".spider-benefit"));
-			} else {
+			} else if (path.endsWith("index.js")) {
 				assertTrue(response.headers().firstValue("Content-Type").orElse("").contains("javascript"));
 				assertTrue(response.body().contains("spiderToggle"));
+			} else {
+				assertTrue(response.headers().firstValue("Content-Type").orElse("").contains("javascript"));
+				assertTrue(response.body().contains("siteDialogs"));
 			}
 		}
 	}

@@ -37,6 +37,16 @@ public class WebsiteController {
 		return "referenz";
 	}
 
+	@GetMapping({ "/impressum", "/ai/impressum" })
+	String impressum() {
+		return "impressum";
+	}
+
+	@GetMapping({ "/datenschutz", "/ai/datenschutz" })
+	String datenschutz() {
+		return "datenschutz";
+	}
+
 	private static ReferenzView toView(Referenz referenz) {
 		return new ReferenzView(referenz.getId(), referenz.getTitel(), referenz.getKurzbeschreibung(),
 				ReferenzMarkdown.render(referenz.getMarkdown()));

@@ -233,10 +233,10 @@
 				</a>
 			</div>
 		</div>
-		<dialog id="referenz-dialog" aria-labelledby="referenz-dialog-title">
-			<div class="referenz-dialog-header">
+		<dialog id="referenz-dialog" class="site-popup" aria-labelledby="referenz-dialog-title">
+			<div class="popup-header">
 				<h2 id="referenz-dialog-title"></h2>
-				<button type="button" id="referenz-schliessen" aria-label="Projekt schließen">×</button>
+				<button type="button" id="referenz-schliessen" class="popup-close" data-popup-close aria-label="Projekt schließen">×</button>
 			</div>
 			<div id="referenz-inhalt" class="referenz-inhalt"></div>
 			<a id="referenz-seitenlink" class="referenz-seitenlink" href="/ai#referenzen">Projektseite öffnen</a>
@@ -536,11 +536,9 @@
 		</div>
 	</section>
 
-	<footer>
-		<p>&copy; KI-Experten Zusammenschluss · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></p>
-		<p>Zuletzt aktualisiert: 29.11.2026</p>
-	</footer>
+	<footer th:replace="~{rechtliches :: footer}"></footer>
 
+	<script src="/ai/popup.js"></script>
 	<script src="/ai/index.js"></script>
 
 </body>

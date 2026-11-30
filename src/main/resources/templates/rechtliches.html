@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<body>
+	<div th:fragment="impressum" class="legal-content">
+		<p>JNet Quality Consulting GmbH<br>
+			Whistlerweg 27b<br>
+			81479 München<br>
+			Deutschland</p>
+		<p>E-Mail: <a href="mailto:support@diary.cafe">support@diary.cafe</a><br>
+			Internet: <a href="https://diary.cafe">https://diary.cafe</a></p>
+		<p>Geschäftsführer: Mani Afschar Yazdi<br>
+			Registergericht: Amtsgericht München<br>
+			Registernummer: HRB 135182</p>
+	</div>
+
+	<div th:fragment="datenschutz" class="legal-content">
+		<p><strong>Hinweis:</strong> Diese Angaben sind eine vorläufige Grundlage aus der
+			Datenschutzerklärung von diary.cafe, ergänzt um Informationen zur KI-Seite.
+			Sie müssen für den tatsächlichen Betrieb rechtlich geprüft und vervollständigt werden.</p>
+		<h3>Verantwortlicher</h3>
+		<p>JNet Quality Consulting GmbH, vertreten durch den Geschäftsführer Mani Afschar Yazdi<br>
+			Whistlerweg 27b, 81479 München, Deutschland<br>
+			E-Mail: <a href="mailto:support@diary.cafe">support@diary.cafe</a></p>
+		<h3>Besuch der Website</h3>
+		<p>Beim Besuch werden technische Zugriffsdaten protokolliert, darunter Zeitpunkt, aufgerufener Pfad,
+			IP-Adresse, Browserinformationen und gegebenenfalls die verweisende Seite. Für den Schutz
+			von Anfragen verwendet die Anwendung ein technisch notwendiges CSRF-Cookie.</p>
+		<h3>KI-Dialog und Sprache</h3>
+		<p>Wenn Sie den KI-Dialog nutzen, werden Ihre Eingaben und die Antworten zur Verarbeitung an das
+			konfigurierte KI-System übertragen. Chatprotokolle werden zur Weiterentwicklung gespeichert und
+			nach sieben Tagen zur Löschung vorgesehen. Bei Spracheingabe werden Audiodaten zur Transkription
+			übertragen. Bitte geben Sie keine vertraulichen Daten ein.</p>
+		<h3>Terminbuchung und Kontakt</h3>
+		<p>Bei einer Terminbuchung werden die eingegebenen Kontaktdaten und Termininformationen zur
+			Bearbeitung verarbeitet. Für bestätigte Termine wird Google Calendar zur Erstellung eines
+			Kalendereintrags und eines Google-Meet-Links verwendet. Bei Kontaktaufnahme per E-Mail werden
+			Ihre Angaben zur Bearbeitung Ihrer Anfrage verarbeitet.</p>
+		<h3>Externe Inhalte</h3>
+		<p>Für die Animation des KI-Dialogs lädt Ihr Browser die Bibliothek Three.js von jsDelivr.
+			Dabei kann der Anbieter technische Verbindungsdaten wie Ihre IP-Adresse erhalten.</p>
+		<h3>Ihre Rechte</h3>
+		<p>Ihnen stehen unter den gesetzlichen Voraussetzungen Rechte auf Auskunft, Berichtigung,
+			Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie auf Widerspruch
+			und Widerruf erteilter Einwilligungen zu. Sie können sich außerdem bei einer
+			Datenschutzaufsichtsbehörde beschweren.</p>
+	</div>
+
+	<footer th:fragment="footer">
+		<p>&copy; KI-Experten Zusammenschluss ·
+			<a href="/ai/impressum" data-popup="impressum-dialog">Impressum</a> ·
+			<a href="/ai/datenschutz" data-popup="datenschutz-dialog">Datenschutz</a></p>
+		<p>Zuletzt aktualisiert: 29.11.2026</p>
+		<dialog id="impressum-dialog" class="site-popup" aria-labelledby="impressum-title">
+			<div class="popup-header">
+				<h2 id="impressum-title">Impressum</h2>
+				<button type="button" class="popup-close" data-popup-close aria-label="Impressum schließen">×</button>
+			</div>
+			<div th:replace="~{rechtliches :: impressum}"></div>
+		</dialog>
+		<dialog id="datenschutz-dialog" class="site-popup" aria-labelledby="datenschutz-title">
+			<div class="popup-header">
+				<h2 id="datenschutz-title">Datenschutzerklärung</h2>
+				<button type="button" class="popup-close" data-popup-close aria-label="Datenschutz schließen">×</button>
+			</div>
+			<div th:replace="~{rechtliches :: datenschutz}"></div>
+		</dialog>
+	</footer>
+</body>
+</html>

@@ -373,8 +373,7 @@ loadSection('/ai-expert/api/produkte', 'produkte', 'produkte-liste', (p) =>
 	const dialog = document.getElementById('referenz-dialog');
 	const title = document.getElementById('referenz-dialog-title');
 	const content = document.getElementById('referenz-inhalt');
-	if (typeof dialog.showModal !== 'function') return;
-	document.getElementById('referenz-schliessen').addEventListener('click', () => dialog.close());
+	if (!window.siteDialogs || typeof dialog.showModal !== 'function') return;
 	document.querySelectorAll('#referenzen-liste .referenz-card').forEach((link) => {
 		link.setAttribute('aria-haspopup', 'dialog');
 		link.addEventListener('click', (event) => {
@@ -383,7 +382,7 @@ loadSection('/ai-expert/api/produkte', 'produkte', 'produkte-liste', (p) =>
 			title.textContent = link.querySelector('.referenz-card-title').textContent;
 			content.replaceChildren(link.querySelector('template').content.cloneNode(true));
 			document.getElementById('referenz-seitenlink').href = link.href;
-			dialog.showModal();
+			window.siteDialogs.open(dialog);
 		});
 	});
 })();

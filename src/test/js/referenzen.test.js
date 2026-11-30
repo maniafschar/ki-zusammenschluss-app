@@ -21,18 +21,18 @@ function setup(showModal = true) {
 	const title = {};
 	const content = { replaceChildren(value) { this.value = value; } };
 	const pageLink = {};
-	const close = { addEventListener(name, callback) { listeners.close = callback; } };
 	const elements = {
 		'referenz-dialog': dialog, 'referenz-dialog-title': title,
-		'referenz-inhalt': content, 'referenz-seitenlink': pageLink, 'referenz-schliessen': close
+		'referenz-inhalt': content, 'referenz-seitenlink': pageLink
 	};
 	const document = {
 		getElementById: (id) => elements[id],
 		querySelectorAll: () => [link]
 	};
 	const source = fs.readFileSync(path.join(__dirname, '../../main/resources/static/index.js'), 'utf8');
+	const window = { siteDialogs: { open: (target) => target.showModal() } };
 	vm.runInNewContext(source.slice(source.indexOf('(function referenzDialog()'), source.indexOf('\nstartBooking();')),
-		{ document });
+		{ document, window });
 	return { listeners, link, dialog, title, content, pageLink };
 }
 
@@ -45,8 +45,6 @@ test('reference link opens the dialog and retains the detail page link', () => {
 	assert.equal(title.textContent, 'Pilot');
 	assert.equal(content.value, 'Projektinhalt');
 	assert.equal(pageLink.href, link.href);
-	listeners.close();
-	assert.equal(dialog.open, false);
 });
 
 test('modified clicks and browsers without dialog support keep the normal link', () => {

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Datenschutz | KI-Experten</title>
+	<link rel="stylesheet" href="/ai/index.css">
+</head>
+<body>
+	<nav><strong><a href="/ai">KI Experten</a></strong></nav>
+	<main class="referenz-seite">
+		<a href="/ai">← Zurück zur Startseite</a>
+		<h1>Datenschutzerklärung</h1>
+		<div th:replace="~{rechtliches :: datenschutz}"></div>
+	</main>
+	<footer th:replace="~{rechtliches :: footer}"></footer>
+	<script src="/ai/popup.js"></script>
+</body>
+</html>
