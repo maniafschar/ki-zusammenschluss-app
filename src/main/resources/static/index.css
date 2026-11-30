@@ -929,6 +929,31 @@ h2 {
 .faq-list summary {
 	cursor: pointer;
 	font-weight: 700;
+	list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+	display: none;
+}
+
+.faq-list summary::before {
+	content: "";
+	display: inline-block;
+	margin-right: .5em;
+	border-top: .35em solid transparent;
+	border-bottom: .35em solid transparent;
+	border-left: .45em solid currentColor;
+	transition: transform .2s ease;
+}
+
+.faq-list details[open] > summary::before {
+	transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.faq-list summary::before {
+		transition: none;
+	}
 }
 
 .faq-answer {
