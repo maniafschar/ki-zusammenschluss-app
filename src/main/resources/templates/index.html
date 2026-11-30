@@ -82,11 +82,6 @@
 						"Open-Source KI-Modelle",
 						"KI für KMU"
 					],
-					"member": [
-						{ "@id": "https://diary.cafe/ai/#person-benjamin" },
-						{ "@id": "https://diary.cafe/ai/#person-christoph" },
-						{ "@id": "https://diary.cafe/ai/#person-mani" }
-					],
 					"makesOffer": {
 						"@id": "https://diary.cafe/ai/#service"
 					}
@@ -114,36 +109,6 @@
 						"description": "30-minütiges kostenloses Beratungsgespräch (Mo–Fr, 10–16 Uhr, Berliner Zeit)",
 						"price": "0",
 						"priceCurrency": "EUR"
-					}
-				},
-				{
-					"@type": "Person",
-					"@id": "https://diary.cafe/ai/#person-benjamin",
-					"name": "Benjamin Schöck",
-					"jobTitle": "KI-Applikationsentwicklung",
-					"description": "Mastermind",
-					"worksFor": {
-						"@id": "https://diary.cafe/ai/#organization"
-					}
-				},
-				{
-					"@type": "Person",
-					"@id": "https://diary.cafe/ai/#person-christoph",
-					"name": "Christoph Witych",
-					"jobTitle": "KI-Applikationsentwicklung",
-					"description": "UI/UX",
-					"worksFor": {
-						"@id": "https://diary.cafe/ai/#organization"
-					}
-				},
-				{
-					"@type": "Person",
-					"@id": "https://diary.cafe/ai/#person-mani",
-					"name": "Mani Afschar Yazdi",
-					"jobTitle": "KI-Applikationsentwicklung",
-					"description": "Passionierter KI Entwickler",
-					"worksFor": {
-						"@id": "https://diary.cafe/ai/#organization"
 					}
 				},
 				{
@@ -186,6 +151,17 @@
 			]
 		}
 	</script>
+	<script type="application/ld+json" th:each="experte : ${experten}" th:inline="javascript">
+		{
+			"@context": "https://schema.org",
+			"@type": "Person",
+			"@id": /*[[${'https://diary.cafe/ai/#person-' + experte.id}]]*/ "",
+			"name": /*[[${experte.name}]]*/ "",
+			"jobTitle": /*[[${experte.rolle}]]*/ "",
+			"description": /*[[${experte.beschreibung}]]*/ "",
+			"memberOf": { "@id": "https://diary.cafe/ai/#organization" }
+		}
+	</script>
 </head>
 
 <body>
@@ -224,9 +200,12 @@
 		<p class="section-intro">Wir sind ein Zusammenschluss freiberuflicher KI-Experten und unterstützen
 			Unternehmen dabei, eigene KI-Lösungen aufzubauen – verständlich und passend zu ihren Abläufen.</p>
 		<div class="pillars" id="experten-liste">
-			<article class="card expert-card"><h3>Benjamin Schöck</h3><p class="role">KI-Applikationsentwicklung</p><p>Mastermind</p></article>
-			<article class="card expert-card"><h3>Christoph Witych</h3><p class="role">KI-Applikationsentwicklung</p><p>UI/UX</p></article>
-			<article class="card expert-card"><h3>Mani Afschar Yazdi</h3><p class="role">KI-Applikationsentwicklung</p><p>Passionierter KI Entwickler</p></article>
+			<article class="card expert-card" th:each="experte : ${experten}">
+				<img th:src="${experte.bild}" th:alt="${'Profilbild von ' + experte.name}" loading="lazy">
+				<h3 th:text="${experte.name}">Name</h3>
+				<p class="role" th:text="${experte.rolle}">Fachgebiet</p>
+				<p th:text="${experte.beschreibung}">Beschreibung</p>
+			</article>
 		</div>
 	</section>
 

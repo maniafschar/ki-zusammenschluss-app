@@ -11,14 +11,18 @@ import org.springframework.web.server.ResponseStatusException;
 public class WebsiteController {
 	private final LeistungRepository leistungen;
 	private final ReferenzRepository referenzen;
+	private final OeffentlicheExpertenService experten;
 
-	public WebsiteController(LeistungRepository leistungen, ReferenzRepository referenzen) {
+	public WebsiteController(LeistungRepository leistungen, ReferenzRepository referenzen,
+			OeffentlicheExpertenService experten) {
 		this.leistungen = leistungen;
 		this.referenzen = referenzen;
+		this.experten = experten;
 	}
 
 	@GetMapping({ "/", "/index.html", "/ai", "/ai/", "/ai/index.html" })
 	String index(Model model) {
+		model.addAttribute("experten", this.experten.liste());
 		model.addAttribute("leistungen", this.leistungen.findAllByOrderByPositionAscIdAsc());
 		model.addAttribute("referenzen", this.referenzen.findAllByOrderByPositionAscIdAsc().stream()
 				.map(WebsiteController::toView).toList());

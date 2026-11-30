@@ -148,11 +148,12 @@ flowchart TB
 | `static/user-menu.js` | Benutzermenü |
 
 Die Startseite stellt zunächst den Zusammenschluss, Leistungen, Inhouse-Vorteile, Ablauf und häufige Fragen
-vor. Leistungen und Referenzen werden aus der Datenbank serverseitig gerendert; ihre Pflege erfolgt im Admin.
+vor. Expertenprofile, Leistungen und Referenzen werden aus der Datenbank serverseitig gerendert; ihre Pflege erfolgt im Admin.
+Ausgeschiedene Experten erscheinen weder auf der Seite noch in den strukturierten Personendaten.
 Referenzen sind auch ohne JavaScript über `/ai/referenzen/{id}` erreichbar. Der Reverse Proxy muss `/ai`
 und `/ai/referenzen/{id}` an die Spring-Boot-Anwendung weiterleiten (wahlweise unter unverändertem Pfad
 oder ohne `/ai`-Präfix); `/ai/index.css` und `/ai/index.js` müssen weiterhin die statischen Assets ausliefern.
-Expertenprofile werden weiterhin im Admin-Bereich gepflegt. Der KI-Dialog startet erst
+Der KI-Dialog startet erst
 auf Wunsch; die Terminbuchung ist auch ohne Dialog erreichbar.
 Die Sprachausgabe kann während des Dialogs eingeschaltet werden und liest dann die aktuelle KI-Nachricht.
 Nach der Bedarfsanalyse sind Fragen sowohl per Texteingabe als auch per Mikrofon möglich.

@@ -358,17 +358,8 @@ async function loadSection(url, sectionId, listId, render) {
 		if (sectionId === 'produkte') section.hidden = items.length === 0;
 		if (menuLink) menuLink.hidden = items.length === 0;
 		list.innerHTML = items.map(render).join('');
-		if (sectionId === 'leistungen' && !items.length) {
-			list.textContent = 'Aktuell sind keine Leistungen hinterlegt.';
-		}
 	} catch (err) {
-		if (sectionId !== 'produkte') {
-			list.textContent = sectionId === 'experten'
-				? 'Die Expertenprofile konnten gerade nicht geladen werden.'
-				: 'Die Leistungen konnten gerade nicht geladen werden.';
-		} else {
-			section.hidden = true;
-		}
+		section.hidden = true;
 		if (menuLink) menuLink.hidden = true;
 		console.error(err);
 	}
@@ -377,11 +368,6 @@ async function loadSection(url, sectionId, listId, render) {
 loadSection('/ai-expert/api/produkte', 'produkte', 'produkte-liste', (p) =>
 	`<div class="card"><h3>${esc(p.name)}</h3><p>${esc(p.beschreibung)}</p>` +
 	`<p class="price">${p.preis ? esc(p.preis) : 'Preis auf Anfrage'}</p></div>`);
-
-loadSection('/ai-expert/api/experten', 'experten', 'experten-liste', (e) =>
-	`<article class="card expert-card"><img src="${esc(e.bild)}" ` +
-	`alt="Profilbild von ${esc(e.name)}" loading="lazy"><h3>${esc(e.name)}</h3>` +
-	`<p class="role">${esc(e.rolle)}</p><p>${esc(e.beschreibung)}</p></article>`);
 
 (function referenzDialog() {
 	const dialog = document.getElementById('referenz-dialog');
