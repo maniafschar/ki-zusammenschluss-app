@@ -154,6 +154,7 @@ Referenzen sind auch ohne JavaScript über `/ai/referenzen/{id}` erreichbar. Der
 und `/ai/referenzen/{id}` an die Spring-Boot-Anwendung weiterleiten (wahlweise unter unverändertem Pfad
 oder ohne `/ai`-Präfix); `/ai/index.css`, `/ai/index.js` und `/ai/popup.js` müssen weiterhin die statischen Assets ausliefern.
 Impressum und Datenschutz sind als Popups und unter `/ai/impressum` und `/ai/datenschutz` erreichbar.
+Die Popups schließen bei einem Klick oder mit Escape; ihre Inhalte bleiben scrollbar.
 Die Datenschutzerklärung ist ein vorläufiger Entwurf und muss für den tatsächlichen Betrieb rechtlich geprüft
 und vervollständigt werden (insbesondere Rechtsgrundlagen, Empfänger und Speicherdauer).
 Der KI-Dialog startet erst

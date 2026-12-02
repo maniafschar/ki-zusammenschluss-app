@@ -11,6 +11,11 @@
 	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
+	scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+	display: none;
 }
 
 html {
@@ -922,6 +927,14 @@ h2 {
 .site-popup.is-open {
 	opacity: 1;
 	transform: translateY(0) scale(1);
+}
+
+.site-popup[data-popup-close-on-click] {
+	transform: scale(0);
+}
+
+.site-popup[data-popup-close-on-click].is-open {
+	transform: scale(1);
 }
 
 .site-popup::backdrop {
