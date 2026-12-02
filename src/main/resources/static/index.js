@@ -535,6 +535,7 @@ startBooking();
 		const selected = new Set(selectedOptions);
 		const maxMatch = source.match(/max(?:imal)?\.?\s*(\d+)\s*Antworten?/i);
 		const maxSelections = maxMatch ? Number(maxMatch[1]) : 0;
+		const exclusive = [...source.matchAll(/^Nur einzeln wählbar:\s*(.+)$/gm)].map((match) => match[1].trim());
 		let list = null;
 		let listType = '';
 		let choiceGroup = null;
@@ -588,7 +589,10 @@ startBooking();
 						choiceGroup = document.createElement('div');
 						choiceGroup.className = 'chat-choices';
 						choiceGroup.dataset.selectionMode = multiple ? 'multiple' : 'single';
-						if (multiple) choiceGroup.dataset.maxSelections = String(maxSelections || Number.MAX_SAFE_INTEGER);
+						if (multiple) {
+							choiceGroup.dataset.maxSelections = String(maxSelections || Number.MAX_SAFE_INTEGER);
+							choiceGroup.dataset.exclusive = JSON.stringify(exclusive);
+						}
 						parent.append(choiceGroup);
 						list = document.createElement(type);
 						list.className = 'chat-choice-list';
@@ -616,7 +620,7 @@ startBooking();
 				continue;
 			}
 			closeList();
-			if (!line.trim()) continue;
+			if (!line.trim() || (choices && /^Nur einzeln wählbar:/.test(line))) continue;
 			const heading = line.match(/^#{1,3}\s+(.+)$/);
 			const element = heading ? document.createElement('h3') : document.createElement('p');
 			appendInlineMarkdown(element, heading ? heading[1] : line.trim());
@@ -1459,6 +1463,14 @@ startBooking();
 			const group = button.closest('.chat-choices');
 			if (group?.dataset.selectionMode === 'multiple') {
 				const selected = button.getAttribute('aria-pressed') === 'true';
+				const exclusive = JSON.parse(group.dataset.exclusive || '[]');
+				if (!selected) {
+					const exclusiveChoice = exclusive.includes(button.dataset.chatChoice);
+					group.querySelectorAll('[data-chat-choice][aria-pressed="true"]').forEach((option) => {
+						if (exclusiveChoice || exclusive.includes(option.dataset.chatChoice))
+							option.setAttribute('aria-pressed', 'false');
+					});
+				}
 				const count = group.querySelectorAll('[data-chat-choice][aria-pressed="true"]').length;
 				if (!selected && count >= Number(group.dataset.maxSelections)) return;
 				button.setAttribute('aria-pressed', String(!selected));

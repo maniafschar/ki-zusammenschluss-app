@@ -404,14 +404,18 @@ public class KiChatController {
 				.append(result.path("totalSteps").asInt(1)).append(":** ").append(step.path("question").asText());
 		if ("text".equals(step.path("selectionMode").asText())) {
 			markdown.append("\n\nFreitextfeld: ").append(step.path("inputPlaceholder").asText());
-			return markdown.toString();
-		}
-		markdown.append("\n");
+			if (!step.path("options").isEmpty())
+				markdown.append("\n");
+		} else
+			markdown.append("\n");
 		for (final JsonNode option : step.path("options"))
 			markdown.append("\n- ").append(option.asText());
-		if ("multiple".equals(step.path("selectionMode").asText()))
+		if ("multiple".equals(step.path("selectionMode").asText())) {
 			markdown.append("\n\nMehrfachauswahl möglich (max. ").append(step.path("maxSelections").asInt(1))
 					.append(" Antworten).");
+			for (final JsonNode exclusive : step.path("exclusiveOptions"))
+				markdown.append("\n\nNur einzeln wählbar: ").append(exclusive.asText());
+		}
 		return markdown.toString();
 	}
 

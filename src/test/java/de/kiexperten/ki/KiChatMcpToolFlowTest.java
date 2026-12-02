@@ -648,4 +648,41 @@ class KiChatMcpToolFlowTest {
 		assertTrue(reply.contains("\n- Keine: nichts."), reply);
 	}
 
+	@Test
+	void chatMarksExclusiveOptionsAndOffersOptionsForTextSteps() throws Exception {
+		final var definitions = this.mapper.createArrayNode();
+		definitions.addObject().put("type", "function").putObject("function").put("name", "get_next_requirement_step");
+		when(this.requirementsMcp.toolDefinitions()).thenReturn(definitions);
+		when(this.requirementsMcp.call(eq("get_next_requirement_step"), any(JsonNode.class)))
+				.thenReturn(
+						"{\"completed\":false,\"stepNumber\":3,\"totalSteps\":6,\"step\":{\"question\":\"Welche Bereiche?\","
+								+ "\"options\":[\"Vertrieb\",\"Derzeit keiner\"],\"selectionMode\":\"multiple\","
+								+ "\"maxSelections\":4,\"exclusiveOptions\":[\"Derzeit keiner\"]}}");
+		final var markdownRequest = this.mapper.createObjectNode();
+		markdownRequest.putArray("messages").addObject().put("role", "user").put("content", "Hallo");
+		final String multiple = this.mapper.readTree(this.post("/api/ki/chat", markdownRequest).body()).path("reply")
+				.asText();
+		assertTrue(multiple.contains("\n\nNur einzeln wählbar: Derzeit keiner"), multiple);
+		when(this.requirementsMcp.call(eq("get_next_requirement_step"), any(JsonNode.class)))
+				.thenReturn(
+						"{\"completed\":false,\"stepNumber\":6,\"totalSteps\":6,\"step\":{\"question\":\"Welche Aufgabe?\","
+								+ "\"options\":[\"Kein Anwendungsfall\"],\"selectionMode\":\"text\","
+								+ "\"inputPlaceholder\":\"Beschreibe...\"}}");
+		final String text = this.mapper.readTree(this.post("/api/ki/chat", markdownRequest).body()).path("reply")
+				.asText();
+		assertTrue(text.contains("Freitextfeld: Beschreibe...\n\n- Kein Anwendungsfall"), text);
+	}
+
+	private HttpResponse<String> post(final String path, final JsonNode body) throws Exception {
+		final String authorization = Base64.getEncoder()
+				.encodeToString("admin:local-test-password".getBytes(StandardCharsets.UTF_8));
+		return HttpClient.newHttpClient().send(HttpRequest
+				.newBuilder(URI.create("http://127.0.0.1:" + this.port + path))
+				.header("Authorization", "Basic " + authorization)
+				.header("X-API-Client", "test")
+				.header("Content-Type", "application/json")
+				.POST(HttpRequest.BodyPublishers.ofString(this.mapper.writeValueAsString(body))).build(),
+				HttpResponse.BodyHandlers.ofString());
+	}
+
 }

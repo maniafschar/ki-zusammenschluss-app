@@ -1,6 +1,6 @@
 # Requirements MCP Server
 
-The server provides a six-step AI-readiness questionnaire over MCP Streamable HTTP. It exposes each question and its answer options, records the model's sufficiency decision, and enforces the multiple-selection limits for steps 3 and 4.
+The server provides a six-step AI-readiness questionnaire over MCP Streamable HTTP. It exposes each question and its answer options, records the model's sufficiency decision, and enforces the multiple-selection limits for steps 3 and 4, and adapts follow-up questions and options to earlier answers (rule-based, via stable option ids).
 
 Run the MCP server in one terminal:
 

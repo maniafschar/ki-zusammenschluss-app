@@ -90,6 +90,23 @@ abgelehnt. Bei Mehrfachauswahl prüft er das Maximum und die exakten Optionstext
 Einzelauswahl und Freitext verlangt er genau einen nichtleeren Eintrag. Die semantische
 Beurteilung liegt im Modellpfad beim Modell, nicht beim MCP-Service.
 
+### Angepasste Folgefragen
+
+Der MCP-Service wählt Frage und Optionen regelbasiert (ohne LLM) anhand stabiler Options-IDs der
+bisherigen Antworten; die tatsächlich gestellte Frage wird mit der Antwort gespeichert.
+
+| Schritt | Anpassung |
+|---|---|
+| 1 | Option „Keine: Wir nutzen bisher keine KI-Tools.“ |
+| 2 | „erstmals“ bei Reifegrad „Keine“, sonst „weitere“. Lückenlose Zeitrahmen: ≤ 3 Monate, > 3 bis ≤ 12, > 12 Monate, „Derzeit nicht geplant“ |
+| 3 | Bei „Derzeit nicht geplant“ hypothetische Frage und exklusive Option „Derzeit in keinem Bereich“ |
+| 4, 5 | Hypothetische Formulierung, wenn nicht geplant oder „Derzeit in keinem Bereich“; Schritt 5 zusätzlich mit „Kein passender Einsatzbereich“ |
+| 6 | Für alle optional formuliert, mit Button „Ich habe derzeit keinen konkreten Anwendungsfall“ |
+
+Exklusive Optionen liefert der MCP-Server im Feld `exclusiveOptions`; der Controller gibt sie als
+Zeile `Nur einzeln wählbar: …` aus, das Frontend deselektiert dann alle anderen Optionen. Beim
+Zurücksetzen werden auch die gespeicherten Fragen und Options-IDs der betroffenen Schritte verworfen.
+
 ## 3. Eine Antwort während der Umfrage
 
 ```mermaid
