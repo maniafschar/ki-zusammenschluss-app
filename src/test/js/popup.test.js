@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 
-function setup(reduced = false) {
+function setup(reduced = false, closeOnClick = false) {
 	const handlers = {};
 	const button = { addEventListener(type, cb) { handlers.close = cb; } };
 	const classes = new Set();
@@ -17,6 +17,7 @@ function setup(reduced = false) {
 		showModal() { this.open = true; },
 		close() { this.open = false; },
 		getBoundingClientRect() {},
+		hasAttribute: (name) => name === 'data-popup-close-on-click' && closeOnClick,
 		querySelectorAll: () => [button],
 		addEventListener(type, cb) { handlers[type] = cb; }
 	};
@@ -83,4 +84,22 @@ test('reopening during close cancels the pending close', () => {
 	timeout();
 	assert.equal(dialog.open, true);
 	assert.equal(dialog.classList.contains('is-open'), true);
+});
+
+test('legal popup closes on clicks inside or on the backdrop without blocking links', () => {
+	for (const target of ['content', 'link', 'backdrop']) {
+		const { handlers, dialog, frame, window } = setup(false, true);
+		window.siteDialogs.open(dialog);
+		frame();
+		handlers.click({ target });
+		assert.equal(dialog.open, true);
+		assert.equal(dialog.classList.contains('is-open'), false);
+		handlers.transitionend({ target: dialog, propertyName: 'opacity' });
+		assert.equal(dialog.open, false);
+	}
+});
+
+test('other popups do not close on arbitrary clicks', () => {
+	const { handlers } = setup();
+	assert.equal(handlers.click, undefined);
 });

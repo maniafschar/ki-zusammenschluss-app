@@ -50,17 +50,15 @@
 			<a href="/ai/impressum" data-popup="impressum-dialog">Impressum</a> ·
 			<a href="/ai/datenschutz" data-popup="datenschutz-dialog">Datenschutz</a></p>
 		<p>Zuletzt aktualisiert: 29.11.2026</p>
-		<dialog id="impressum-dialog" class="site-popup" aria-labelledby="impressum-title">
+		<dialog id="impressum-dialog" class="site-popup" data-popup-close-on-click aria-labelledby="impressum-title">
 			<div class="popup-header">
 				<h2 id="impressum-title">Impressum</h2>
-				<button type="button" class="popup-close" data-popup-close aria-label="Impressum schließen">×</button>
 			</div>
 			<div th:replace="~{rechtliches :: impressum}"></div>
 		</dialog>
-		<dialog id="datenschutz-dialog" class="site-popup" aria-labelledby="datenschutz-title">
+		<dialog id="datenschutz-dialog" class="site-popup" data-popup-close-on-click aria-labelledby="datenschutz-title">
 			<div class="popup-header">
 				<h2 id="datenschutz-title">Datenschutzerklärung</h2>
-				<button type="button" class="popup-close" data-popup-close aria-label="Datenschutz schließen">×</button>
 			</div>
 			<div th:replace="~{rechtliches :: datenschutz}"></div>
 		</dialog>

@@ -54,6 +54,9 @@
 			clearTimeout(state.timer);
 			if (dialog.open) dialog.close();
 		});
+		if (dialog.hasAttribute('data-popup-close-on-click')) {
+			dialog.addEventListener('click', () => close(dialog));
+		}
 		dialog.querySelectorAll('[data-popup-close]').forEach((button) => {
 			button.addEventListener('click', () => close(dialog));
 		});
