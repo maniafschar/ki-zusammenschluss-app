@@ -177,25 +177,38 @@ Nach der Bedarfsanalyse sind Fragen sowohl per Texteingabe als auch per Mikrofon
 
 ### 6.1 KI-Chat mit Wissenssuche
 
+Eine ausführliche Darstellung mit Ablaufgrafiken, den sechs Umfrageschritten, dem Wechsel in den
+Beratungsmodus und Hinweisen zu Speicherung und Grenzen steht unter
+[KI-Chat und Bedarfsanalyse](docs/ki-chat-bedarfsanalyse.md).
+
 ```mermaid
 sequenceDiagram
-    participant B as Besucher
+    participant B as Browser
     participant C as KiChatController
     participant M as Requirements-MCP
     participant K as Interne KI
     participant S as WissensSuche
+    B->>C: Begrüßung anfordern
+    C->>M: Aktuellen Umfrageschritt abrufen
+    M-->>C: Erste Frage und Optionen
+    C-->>B: Gesprächs-ID und Begrüßung
     B->>C: Nachricht
-    C->>K: Prompt mit Werkzeugen
-    K-->>C: tool_call (Umfrageschritt)
-    C->>M: get_next_requirement_step / record_requirement_answer
-    M-->>C: Status, bei Abschluss Zusammenfassung
-    Note over C,K: Nach Umfrage: Prompt mit Ergebnis, nur Werkzeug suche_wissen
-    K-->>C: tool_call suche_wissen
-    C->>S: suche(suchbegriffe)
-    S-->>C: Top 5 Treffer
-    C->>K: Tool-Ergebnis
-    K-->>C: Antwort
-    C-->>B: Antwort (SSE)
+    alt Gültige Auswahl im Stream
+        C->>M: Antwort speichern und nächsten Schritt abrufen
+    else Modellpfad
+        C->>M: Aktuellen Zustand abrufen
+        C->>K: Prompt und verfügbare Werkzeuge
+        K-->>C: Antwort oder Werkzeugaufruf
+        opt Umfrage-Werkzeug
+            C->>M: Schritt abrufen oder Antwort speichern
+            M-->>C: Status
+        end
+        opt Nach Abschluss: Wissenssuche
+            C->>S: suche(suchbegriffe)
+            S-->>C: Bis zu 5 Treffer
+        end
+    end
+    C-->>B: Antwort und ggf. Zusammenfassung (SSE)
 ```
 
 ### 6.2 Terminbuchung
@@ -314,7 +327,7 @@ Wichtige Variablen:
 | Qualität | Szenario | Maßnahme |
 |---|---|---|
 | Datenschutz | Chatdaten verlassen das Unternehmen nicht | Interne KI, Protokoll nur in MySQL |
-| Verfügbarkeit | MCP oder Mail fällt aus | Optionale Dienste per Flag abschaltbar, Chat läuft weiter ohne Umfrage |
+| Verfügbarkeit | MCP oder Mail fällt aus | Optionale Dienste sind per Flag abschaltbar; bei deaktiviertem MCP ist ein Legacy-Chatpfad vorhanden, die reguläre Begrüßung für neue Gespräche benötigt jedoch MCP |
 | Wartbarkeit | Neue Fachfunktion | Eigenes Paket, Repository-Muster |
 | Testbarkeit | Ohne Datenbankserver | H2 in den Tests |
 
