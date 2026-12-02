@@ -43,10 +43,18 @@ class Element {
 	}
 	scrollTo() {}
 	scrollIntoView(options) { this.scrollOptions = options; }
+	getBoundingClientRect() { return { height: this.height || 0 }; }
+	get scrollHeight() { return this.contentHeight || 0; }
+	animate(frames) {
+		this.animations ||= [];
+		const animation = { frames, cancel() { this.cancelled = true; } };
+		this.animations.push(animation);
+		return animation;
+	}
 	getContext() { return null; }
 }
 
-function setup(fetch) {
+function setup(fetch, { reducedMotion = true } = {}) {
 	const elements = new Map();
 	const speechLabel = new Element();
 	const speechToggle = new Element();
@@ -77,7 +85,7 @@ function setup(fetch) {
 	const window = {
 		listeners: {},
 		MediaRecorder: class {},
-		matchMedia: () => ({ matches: true, addEventListener() {} }),
+		matchMedia: () => ({ matches: reducedMotion, addEventListener() {} }),
 		addEventListener(type, listener) { this.listeners[type] = listener; }
 	};
 	const navigator = { mediaDevices: { getUserMedia: () => new Promise(() => {}) } };
@@ -86,7 +94,7 @@ function setup(fetch) {
 	const importStart = source.indexOf("\timport('https://");
 	const importEnd = source.indexOf('\n\tfunction xsrfCookie', importStart);
 	source = source.slice(0, importStart) + source.slice(importEnd);
-	source = source.replace(/\n\}\)\(\);\s*$/, '\n globalThis.chat = { ask, stopTurn, submitChatAnswer, showPreviousQuestion, steps, history, get currentStepIndex() { return currentStepIndex; }, set currentStepIndex(value) { currentStepIndex = value; } };\n})();');
+	source = source.replace(/\n\}\)\(\);\s*$/, '\n globalThis.chat = { ask, stopTurn, submitChatAnswer, showPreviousQuestion, steps, history, get currentStepIndex() { return currentStepIndex; }, set currentStepIndex(value) { currentStepIndex = value; }, set choiceReady(value) { choiceReady = value; }, set state(value) { state = value; } };\n})();');
 	const context = {
 		window, document, navigator, fetch, Audio, AbortController, TextDecoder, Uint8Array,
 		URL: { createObjectURL: () => 'blob:test', revokeObjectURL() {} },
@@ -146,6 +154,44 @@ test('a resumed confirmed dialog offers text input without microphone support', 
 	});
 	await elements.get('welcome-start').listeners.click();
 	assert.equal(elements.get('voice-question-form').hidden, false);
+});
+
+test('a free-text answer shows the thinking animation even when its question has choices', async () => {
+	const { chat, elements } = setup(async (url) => {
+		if (url.endsWith('/sprueche')) return { ...ok, json: async () => [] };
+		if (url.endsWith('/csrf')) return ok;
+		if (url.endsWith('/chat/stream')) return new Promise(() => {});
+		throw new Error(`Unexpected request: ${url}`);
+	});
+	const text = elements.get('voice-text');
+	const choices = new Element();
+	choices.className = 'chat-choices';
+	text.append(choices);
+	chat.choiceReady = true;
+	chat.state = 'idle';
+
+	chat.submitChatAnswer('Individuelle Antwort');
+
+	await until(() => text.textContent.includes('KI denkt nach'));
+	assert.match(text.textContent, /KI denkt nach/);
+});
+
+test('conversation height animates to fit the next question', async () => {
+	const { chat, elements } = setup(async (url) => {
+		if (url.endsWith('/sprueche')) return { ...ok, json: async () => [] };
+		if (url.endsWith('/csrf')) return ok;
+		if (url.endsWith('/chat/stream')) return new Promise(() => {});
+		throw new Error(`Unexpected request: ${url}`);
+	}, { reducedMotion: false });
+	const text = elements.get('voice-text');
+	text.height = 96;
+	text.contentHeight = 160;
+
+	chat.ask('Antwort auf eine Freitextfrage');
+
+	await until(() => text.animations?.length);
+	assert.equal(text.animations[0].frames[0].height, '96px');
+	assert.equal(text.animations[0].frames[1].height, '160px');
 });
 
 test('FAQ animations can reverse direction and respect reduced motion', () => {
