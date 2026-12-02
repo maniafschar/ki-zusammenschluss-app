@@ -919,13 +919,11 @@ h2 {
 	border-radius: var(--radius);
 	color: var(--text);
 	background: var(--surface);
-	opacity: 0;
 	transform: translateY(12px) scale(.98);
-	transition: opacity .2s ease, transform .2s ease;
+	transition: opacity .4s ease, transform .2s ease;
 }
 
 .site-popup.is-open {
-	opacity: 1;
 	transform: translateY(0) scale(1);
 }
 
@@ -939,7 +937,7 @@ h2 {
 
 .site-popup::backdrop {
 	background: rgba(5, 15, 35, 0);
-	transition: background-color .2s ease;
+	transition: background-color .4s ease;
 }
 
 .site-popup.is-open::backdrop {
