@@ -467,6 +467,7 @@ startBooking();
 	let frame = null;
 	let lastFrame = 0;
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	let textHeightAnimation = null;
 	const inlineMarkdown = /(\*\*[^*]+\*\*|__[^_]+__|`[^`]+`|\*[^*]+\*|_[^_]+_|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g;
 
 	function ladeSprueche() {
@@ -629,10 +630,34 @@ startBooking();
 		closeList();
 	}
 
+	function startTextHeightTransition() {
+		const height = text.getBoundingClientRect().height;
+		textHeightAnimation?.cancel();
+		textHeightAnimation = null;
+		return height;
+	}
+
+	function finishTextHeightTransition(startHeight) {
+		if (reducedMotion.matches) return;
+		const endHeight = text.scrollHeight;
+		if (Math.abs(endHeight - startHeight) < 1) return;
+		const animation = text.animate(
+			[{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+			{ duration: 280, easing: 'cubic-bezier(.16, 1, .3, 1)' }
+		);
+		textHeightAnimation = animation;
+		animation.onfinish = () => {
+			if (textHeightAnimation !== animation) return;
+			textHeightAnimation = null;
+			animation.cancel();
+		};
+	}
+
 	function renderConversation(question, reply, {
 		choices = false, status = '', thinking = false, thinkingQuote = '',
 		selectedOptions = [], answerValue = '', showBack = false, onRetry = null
 	} = {}) {
+		const startHeight = startTextHeightTransition();
 		currentAssistantText = reply;
 		text.replaceChildren();
 		const user = document.createElement('div');
@@ -681,6 +706,7 @@ startBooking();
 		if (onRetry) appendRetryButton(assistant, onRetry);
 		if (showBack) appendBackButton(assistant);
 		if (reply || status || thinking) text.append(assistant);
+		finishTextHeightTransition(startHeight);
 		text.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 	}
 
@@ -1224,6 +1250,7 @@ startBooking();
 	function renderWelcome(markdown, {
 		selectedOptions = [], answerValue = '', showBack = false, choices = true
 	} = {}) {
+		const startHeight = startTextHeightTransition();
 		currentAssistantText = markdown;
 		text.replaceChildren();
 		const assistant = document.createElement('div');
@@ -1234,6 +1261,7 @@ startBooking();
 		renderMarkdown(assistant, markdown, choices, { selectedOptions, answerValue });
 		if (showBack) appendBackButton(assistant);
 		text.append(assistant);
+		finishTextHeightTransition(startHeight);
 	}
 
 	async function playWelcome() {
@@ -1396,7 +1424,7 @@ startBooking();
 	function submitChatAnswer(answer, auswahl = null) {
 		if (!choiceReady || state === 'listening' || !String(answer).trim()) return;
 		const value = String(answer).trim();
-		const ausMultipleChoice = Boolean(text.querySelector('.chat-choices'));
+		const ausMultipleChoice = Boolean(auswahl);
 		const step = steps[currentStepIndex];
 		if (step) {
 			step.selectedOptions = auswahl || [];
