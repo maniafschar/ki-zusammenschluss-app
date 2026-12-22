@@ -212,7 +212,8 @@
 
 	<section id="leistungen">
 		<p class="section-eyebrow">Unsere Leistungen</p>
-		<h2>Was wir für Dich tun</h2>
+		<h2>Komplexität verstehen.<br />
+			Intelligenz gestalten.</h2>
 		<p class="section-intro">Inhouse-KI bedeutet, dass KI-Modelle und Daten auf der eigenen Infrastruktur eines Unternehmens laufen – auf eigenen Servern statt bei externen Cloud-Anbietern.</p>
 		<div class="pillars" id="leistungen-liste">
 			<div class="card" th:each="leistung : ${leistungen}">
@@ -390,6 +391,50 @@
 		</div>
 	</section>
 
+	<section id="dialog" class="voice welcome theme-light" aria-labelledby="dialog-title">
+		<h2 id="dialog-title">Eine gute Lösung beginnt mit den richtigen Fragen.</h2>
+		<p class="dialog-intro">Starte den KI-Dialog für eine geführte Bedarfsanalyse. Fragen zu unserem Angebot
+			kannst Du anschließend stellen.</p>
+		<button id="speech-toggle" class="speech-toggle" type="button" aria-pressed="false">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+				stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M11 5 6 9H3v6h3l5 4V5Z" />
+				<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+			</svg>
+			<span class="speech-toggle-label">Vorlesen einschalten</span>
+		</button>
+		<canvas id="voice-webgl" role="img" aria-label="Animation der KI-Stimme" hidden></canvas>
+		<button id="voice-mic" class="mic" type="button" aria-label="Sprechen" title="Frage stellen" hidden>
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"
+				stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<rect x="9" y="3" width="6" height="10" rx="3" />
+				<path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3M9 20.5h6" />
+			</svg>
+		</button>
+		<div class="voice-text" id="voice-text" role="log" aria-live="polite" aria-label="Gesprächsverlauf"
+			tabindex="0"></div>
+		<form id="voice-question-form" class="chat-text-entry voice-question-form" hidden>
+			<input type="text" name="question" maxlength="2000" required aria-label="Deine Frage"
+				placeholder="Deine Frage eingeben">
+			<button class="chat-text-submit" type="submit">Senden</button>
+		</form>
+		<button id="welcome-start" class="start" type="button">KI-Dialog starten</button>
+		<button id="voice-privacy" class="privacy-toggle" type="button" aria-label="Datenschutzhinweise anzeigen"
+			title="Datenschutzhinweise" aria-controls="voice-privacy-popup" aria-expanded="false">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+				stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+				<path d="m9 12 2 2 4-4" />
+			</svg>
+		</button>
+		<div id="voice-privacy-popup" class="voice-privacy-popup" role="dialog" aria-modal="false"
+			aria-labelledby="voice-privacy-title" tabindex="-1" hidden>
+			<h2 id="voice-privacy-title">Datenschutzhinweise</h2>
+			<p>Der Chat wird zur Weiterentwicklung 7 Tage gespeichert. Audiodaten werden zur Transkription an unser
+				KI-System übertragen, aber nicht gespeichert. Teile keine vertraulichen Daten.</p>
+		</div>
+	</section>
+
 	<section id="faq" aria-labelledby="faq-title">
 		<p class="section-eyebrow">Gut zu wissen</p>
 		<h2 id="faq-title">Häufige Fragen</h2>
@@ -446,50 +491,6 @@
 					<p>Neben der Einrichtung können unter anderem Kosten für Hardware, Strom, Wartung und Updates entstehen. Welche Kosten anfallen, hängt von der jeweiligen Lösung ab.</p>
 				</div>
 			</details>
-		</div>
-	</section>
-
-	<section id="dialog" class="voice welcome theme-light" aria-labelledby="dialog-title">
-		<h2 id="dialog-title">Noch Fragen?</h2>
-		<p class="dialog-intro">Starte den KI-Dialog für eine geführte Bedarfsanalyse. Fragen zu unserem Angebot
-			kannst Du anschließend stellen.</p>
-		<button id="speech-toggle" class="speech-toggle" type="button" aria-pressed="false">
-			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-				stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-				<path d="M11 5 6 9H3v6h3l5 4V5Z" />
-				<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
-			</svg>
-			<span class="speech-toggle-label">Vorlesen einschalten</span>
-		</button>
-		<canvas id="voice-webgl" role="img" aria-label="Animation der KI-Stimme" hidden></canvas>
-		<button id="voice-mic" class="mic" type="button" aria-label="Sprechen" title="Frage stellen" hidden>
-			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"
-				stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-				<rect x="9" y="3" width="6" height="10" rx="3" />
-				<path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3M9 20.5h6" />
-			</svg>
-		</button>
-		<div class="voice-text" id="voice-text" role="log" aria-live="polite" aria-label="Gesprächsverlauf"
-			tabindex="0"></div>
-		<form id="voice-question-form" class="chat-text-entry voice-question-form" hidden>
-			<input type="text" name="question" maxlength="2000" required aria-label="Deine Frage"
-				placeholder="Deine Frage eingeben">
-			<button class="chat-text-submit" type="submit">Senden</button>
-		</form>
-		<button id="welcome-start" class="start" type="button">KI-Dialog starten</button>
-		<button id="voice-privacy" class="privacy-toggle" type="button" aria-label="Datenschutzhinweise anzeigen"
-			title="Datenschutzhinweise" aria-controls="voice-privacy-popup" aria-expanded="false">
-			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-				stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-				<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
-				<path d="m9 12 2 2 4-4" />
-			</svg>
-		</button>
-		<div id="voice-privacy-popup" class="voice-privacy-popup" role="dialog" aria-modal="false"
-			aria-labelledby="voice-privacy-title" tabindex="-1" hidden>
-			<h2 id="voice-privacy-title">Datenschutzhinweise</h2>
-			<p>Der Chat wird zur Weiterentwicklung 7 Tage gespeichert. Audiodaten werden zur Transkription an unser
-				KI-System übertragen, aber nicht gespeichert. Teile keine vertraulichen Daten.</p>
 		</div>
 	</section>
 
