@@ -29,6 +29,7 @@ section[id] {
 #home,
 #dialog {
 	scroll-margin-top: 0;
+	min-height: 100svh;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1408,7 +1409,6 @@ footer a {
 
 .voice canvas {
 	width: 100%;
-	max-width: 840px;
 	height: clamp(8rem, 22dvh, 14rem);
 	min-height: 0;
 	display: block;
